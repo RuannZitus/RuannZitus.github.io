@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruann Victor Portfólio</title>
+<meta name="description" content="Portfólio de Ruann Victor Mesquita da Paz, estudante de Ciência da Computação na UNICAP, aprendendo Inteligência Artificial e Dados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, sério e direto: um estudante mostrando o que já constrói
+   IDEA a prancha técnica de um projeto: o fluxo do primeiro modelo desenhado com precisão
+   PICTURE o pipeline do classificador: frases entram, passam pelo modelo e saem como positivo/negativo
+   COLOUR branco, preto, planos de concreto #d8d8d4, amarelo #ffe600 só no modelo
+   TYPE Sora 600/700 nos títulos e no bloco do modelo + Hanken Grotesk 400 no texto
+   LAYOUT laptop: título em cima à esquerda, prancha larga abaixo; celular: título, prancha vertical, botões */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#4a4a47,#b9b9b3);--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#eeeeeb,#222220);--line:light-dark(#111111,#5a5a55);--yel:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,nav b{font-family:Sora,"Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px);text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);text-wrap:balance}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.plane{background:var(--plane2)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+nav b{font-size:17px;font-weight:700}
+nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:6px 0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .role{font-size:20px;font-weight:500;margin-top:16px}
+.hero .lead{color:var(--soft);font-size:17px;max-width:58ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;background:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+/* prancha */
+.board{margin-top:clamp(28px,4vw,48px);background:var(--plane);padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.3fr) 56px minmax(0,1fr) 56px minmax(0,.9fr);align-items:center;gap:0}
+.board .cap{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft);margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.board .cap strong{color:var(--ink);font-weight:600}
+.col h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--soft)}
+.ins{display:grid;gap:10px}
+.in{background:var(--bg);border:1.5px solid var(--line);padding:12px 14px;font-size:16px;transition:border-color .3s,box-shadow .3s}
+.in.on{border-color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.arrow{height:2px;background:var(--ink);position:relative;margin:0 8px}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
+.model{background:var(--yel);color:#111;padding:22px 24px;border:2px solid #111;font-family:Sora,"Hanken Grotesk",system-ui,sans-serif}
+.model .t{font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.model ol{margin:14px 0 0;padding-left:22px;font-size:15px;font-weight:500}
+.model li{margin:6px 0}
+.model li::marker{font-weight:700}
+.outs{display:grid;gap:12px}
+.out{border:1.5px solid var(--line);padding:14px;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .3s,color .3s}
+.out b{font-size:18px}
+.out span{font-size:14px;color:var(--soft)}
+.out.on{background:var(--ink);color:var(--bg)}
+.out.on span{color:var(--bg)}
+.board .note{grid-column:1/-1;margin-top:18px;font-size:14px;color:var(--soft)}
+/* seções */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px 48px;align-items:start}
+.sec-head p{color:var(--soft);font-size:17px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px}
+.about .txt p+p{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.fact{background:var(--bg);padding:16px}
+.fact small{display:block;font-size:14px;color:var(--soft)}
+.fact b{font-size:18px}
+.skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:32px}
+.box{background:var(--bg);border:1px solid var(--line);padding:22px}
+.box h3{margin-bottom:6px}
+.box > p{color:var(--soft);font-size:15px;margin-bottom:14px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--plane)}
+.sk:first-of-type{border-top:0}
+.sk em{font-style:normal;font-size:14px;color:var(--soft);white-space:nowrap}
+.sk i{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--soft)}
+.lvl{grid-column:1/-1;height:6px;background:var(--plane)}
+.lvl div{height:100%;background:var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;border:1.5px solid var(--ink);margin-top:32px;background:var(--bg)}
+.proj .l{padding:clamp(20px,3vw,36px)}
+.proj .r{background:var(--plane);padding:clamp(20px,3vw,36px);border-left:1.5px solid var(--ink)}
+.tag{display:inline-block;background:var(--yel);color:#111;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.proj .l p{color:var(--soft);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);padding:4px 10px;font-size:14px}
+.steps{list-style:none;margin:10px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--line) 30%,transparent);font-size:15px}
+.steps li:first-child{border-top:0}
+.steps .ck{width:18px;height:18px;border:1.5px solid var(--ink);margin-top:3px;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1}
+.steps .done .ck{background:var(--ink);color:var(--bg)}
+.tl{display:grid;gap:0;margin-top:32px;border-top:1.5px solid var(--ink)}
+.tl article{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.tl .when{font-weight:700;font-size:18px;white-space:nowrap}
+.tl .when small{display:block;font-weight:400;font-size:14px;color:var(--soft);white-space:normal}
+.tl ul{margin:10px 0 0;padding-left:20px;color:var(--soft)}
+.tl li{margin:4px 0}
+.courses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:32px}
+.course .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:14px;color:var(--soft);margin-bottom:8px}
+.course .meta b{color:var(--ink);font-weight:600}
+.course ul{margin:12px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.course li{margin:4px 0}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.contact p{opacity:.8;margin-top:14px;font-size:17px}
+.contact .btn{border-color:var(--bg);background:var(--ink);color:var(--bg)}
+.contact .btn.main{background:var(--yel);color:#111;border-color:var(--yel)}
+.clist{grid-column:1/-1;list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:1px;background:color-mix(in srgb,var(--bg) 25%,transparent);border:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.clist li{background:var(--ink);padding:16px}
+.clist small{display:block;font-size:14px;opacity:.7}
+.clist a{font-weight:600;font-size:17px;overflow-wrap:anywhere;text-decoration:none}
+.clist a:hover{text-decoration:underline}
+footer{background:var(--ink);color:var(--bg);opacity:.95;padding:18px max(5vw,16px);font-size:14px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr);gap:0}.arrow{width:2px;height:28px;margin:8px auto}.arrow::after{right:-5px;top:auto;bottom:-2px;border:6px solid transparent;border-top:9px solid var(--ink);border-bottom:0}.board .ins{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.outs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.hero,.sec-head,.about,.skills,.courses,.proj,.contact .wrap{grid-template-columns:minmax(0,1fr)}.proj .r{border-left:0;border-top:1.5px solid var(--ink)}}
+@media(max-width:600px){.board .ins{grid-template-columns:minmax(0,1fr)}.tl article{grid-template-columns:minmax(0,1fr)}nav ul{gap:2px 14px}nav ul a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navegação principal">
+  <div class="wrap">
+    <b>Ruann Victor</b>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Ruann Victor Mesquita da Paz</h1>
+        <p class="role">Estudante de Ciência da Computação · Inteligência Artificial e Dados</p>
+      </div>
+      <div>
+        <p class="lead">Estou no 4º período na UNICAP e dando os primeiros passos em IA. Estudo Python, análise de dados e Machine Learning, e aprendo construindo projetos pequenos, um de cada vez.</p>
+        <div class="btns">
+          <a class="btn main" href="#projetos">Ver meu projeto</a>
+          <a class="btn" href="https://www.linkedin.com/in/ruannvictor/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11z"/></svg>LinkedIn</a>
+          <a class="btn" href="https://github.com/RuannZitus" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="board" aria-label="Como funciona o meu classificador de sentimentos">
+      <div class="cap"><strong>Projeto em andamento: Classificador de Sentimentos em Português</strong><span>Python · Scikit-learn</span></div>
+      <div class="col">
+        <h4>1. Frases de entrada</h4>
+        <div class="ins" id="ins"></div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="model">
+        <div class="t">Modelo de Machine Learning</div>
+        <ol>
+          <li>TF-IDF transforma texto em números</li>
+          <li>Regressão Logística aprende os padrões</li>
+          <li>O modelo prevê o sentimento</li>
+        </ol>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="col">
+        <h4>2. Resultado</h4>
+        <div class="outs">
+          <div class="out" id="o-pos"><b>Positivo</b><span>avaliação boa</span></div>
+          <div class="out" id="o-neg"><b>Negativo</b><span>avaliação ruim</span></div>
+        </div>
+      </div>
+      <p class="note">Previsões reais do modelo para estas frases de teste.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band plane" id="sobre">
+  <div class="wrap about">
+    <h2>Sobre mim</h2>
+    <div class="txt">
+      <p>Sou estudante de Ciência da Computação na Universidade Católica de Pernambuco (UNICAP) e quero construir minha carreira em Inteligência Artificial. Me interesso por entender como os modelos aprendem com dados e como a IA pode resolver problemas reais.</p>
+      <p>Minha primeira experiência profissional foi como Jovem Aprendiz no museu da UNICAP, catalogando peças e documentos do acervo. Lá aprendi a organizar informações com cuidado, a prestar atenção aos detalhes e a me comunicar bem com a equipe e com o público. Hoje uso essa mesma organização para estudar e montar meus projetos.</p>
+      <p>Procuro um estágio em IA ou Dados para aprender com profissionais experientes e contribuir com dedicação.</p>
+      <div class="facts">
+        <div class="fact"><small>Curso</small><b>Ciência da Computação</b></div>
+        <div class="fact"><small>Universidade</small><b>UNICAP · 4º período</b></div>
+        <div class="fact"><small>Buscando</small><b>Estágio em IA e Dados</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="habilidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Habilidades</h2>
+      <p>Tenho uma base inicial e estou aprendendo mais a cada semana. As barras mostram onde estou hoje, sem exagero.</p>
+    </div>
+    <div class="skills">
+      <div class="box">
+        <h3>Hard skills</h3>
+        <p>Ferramentas e conhecimentos técnicos</p>
+        <div id="hard"></div>
+      </div>
+      <div class="box">
+        <h3>Soft skills</h3>
+        <p>Como eu trabalho e me relaciono</p>
+        <div id="soft"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band plane" id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projetos</h2>
+      <p>Projetos que faço para praticar. Cada um tem o código e uma explicação completa no GitHub.</p>
+    </div>
+    <article class="proj">
+      <div class="l">
+        <span class="tag">Em andamento</span>
+        <h3>Classificador de Sentimentos em Português</h3>
+        <p>Um modelo de Machine Learning que lê avaliações escritas em português e diz se são positivas ou negativas. Com ele pratico o fluxo completo de um projeto de IA: preparar os dados, treinar o modelo, avaliar os resultados e testar com frases novas.</p>
+        <p>A base atual tem 80 avaliações e o modelo acerta cerca de 56% no teste. Já sei por que o número ainda é baixo e o meu próximo passo é aumentar a base e melhorar o tratamento do texto.</p>
+        <ul class="chips"><li>Python</li><li>Pandas</li><li>Matplotlib</li><li>Scikit-learn</li><li>TF-IDF</li><li>Regressão Logística</li></ul>
+        <div class="btns"><a class="btn main" href="https://github.com/RuannZitus/classificador-sentimentos" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+      </div>
+      <div class="r">
+        <h3>Etapas do projeto</h3>
+        <ul class="steps" id="steps"></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="experiencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experiência e formação</h2>
+      <p>Onde estudo e onde comecei a trabalhar.</p>
+    </div>
+    <div class="tl">
+      <article>
+        <div class="when">Atual<small>4º período</small></div>
+        <div>
+          <h3>Bacharelado em Ciência da Computação</h3>
+          <p>Universidade Católica de Pernambuco (UNICAP)</p>
+        </div>
+      </article>
+      <article>
+        <div class="when">2023<small>Jovem Aprendiz</small></div>
+        <div>
+          <h3>Museu da UNICAP</h3>
+          <ul>
+            <li>Catalogação e registro de peças e documentos do acervo, com informações padronizadas</li>
+            <li>Organização dos arquivos para que cada item fosse encontrado com facilidade</li>
+            <li>Atenção aos detalhes na conferência dos dados de cada item</li>
+            <li>Comunicação com a equipe e apoio no atendimento ao público</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band plane" id="cursos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cursos complementares</h2>
+      <p>Cursos que fiz por fora da faculdade para ampliar minha base em tecnologia e programação.</p>
+    </div>
+    <div class="courses">
+      <article class="box course">
+        <div class="meta"><b>Dev em Dobro</b><span>2024 a 2026</span></div>
+        <h3>Desenvolvedor Full Stack</h3>
+        <p style="color:var(--soft);margin-top:10px">Formação em desenvolvimento web com JavaScript, voltada para quem está começando, com foco em conseguir a primeira vaga na área.</p>
+        <ul>
+          <li>Fundamentos de HTML, CSS e JavaScript</li>
+          <li>Noções de front-end (React) e back-end (Node.js e APIs)</li>
+          <li>Projetos práticos para montar portfólio</li>
+          <li>Preparação para o mercado de trabalho: planejamento de carreira, LinkedIn, portfólio e entrevistas</li>
+        </ul>
+      </article>
+      <article class="box course">
+        <div class="meta"><b>Grau Técnico</b><span>2018</span></div>
+        <h3>Informática Básica</h3>
+        <p style="color:var(--soft);margin-top:10px">Meu primeiro contato com a tecnologia, onde aprendi a usar o computador como ferramenta de estudo e trabalho.</p>
+        <ul>
+          <li>Uso do computador e do sistema operacional Windows</li>
+          <li>Organização de arquivos e pastas</li>
+          <li>Editor de texto, planilhas e apresentações</li>
+          <li>Uso da internet e do e-mail</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Vamos conversar?</h2>
+      <p>Estou aberto a oportunidades de estágio em Inteligência Artificial e Dados. Você pode falar comigo pelo LinkedIn, por e-mail ou por telefone.</p>
+    </div>
+    <div class="btns">
+      <a class="btn main" href="https://www.linkedin.com/in/ruannvictor/" target="_blank" rel="noopener">Falar no LinkedIn</a>
+      <a class="btn" href="https://github.com/RuannZitus" target="_blank" rel="noopener">Meu GitHub</a>
+    </div>
+    <ul class="clist">
+      <li><small>LinkedIn</small><a href="https://www.linkedin.com/in/ruannvictor/" target="_blank" rel="noopener">linkedin.com/in/ruannvictor</a></li>
+      <li><small>GitHub</small><a href="https://github.com/RuannZitus" target="_blank" rel="noopener">github.com/RuannZitus</a></li>
+      <li><small>E-mail</small><a href="mailto:ruannvictor888@gmail.com">ruannvictor888@gmail.com</a></li>
+      <li><small>Telefone / WhatsApp</small><a href="tel:+5581994113258">(81) 99411-3258</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">Ruann Victor Mesquita da Paz · Ciência da Computação, UNICAP · 2026</div></footer>
+
+<script>
+{
+  const frases = [
+    {t: "O produto é muito bom, adorei", s: "pos"},
+    {t: "Chegou atrasado e quebrado", s: "neg"},
+    {t: "Atendimento excelente", s: "pos"},
+    {t: "Não gostei, qualidade ruim", s: "neg"}
+  ];
+  const hard = [
+    ["Python", "variáveis, laços, funções, listas e dicionários", 35],
+    ["Análise de dados", "Pandas e NumPy para ler e limpar dados", 30],
+    ["Visualização de dados", "gráficos simples com Matplotlib", 30],
+    ["Machine Learning", "regressão, classificação, treino e teste", 22],
+    ["IA Generativa e prompts", "ChatGPT, Claude e Gemini no estudo", 40],
+    ["Desenvolvimento web", "HTML, CSS e JavaScript", 30],
+    ["Git e GitHub", "versionar e publicar projetos", 25],
+    ["Estatística básica", "média, mediana, desvio padrão", 30]
+  ];
+  const soft = [
+    ["Comunicação", "reforçada no contato com equipe e público"],
+    ["Proatividade", "tomo iniciativa para resolver problemas"],
+    ["Organização e atenção aos detalhes", "vem da catalogação do acervo"],
+    ["Vontade de aprender", "estudo sozinho com cursos e projetos"],
+    ["Trabalho em equipe", "colaboro e recebo feedback com abertura"],
+    ["Adaptabilidade", "aprendo ferramentas novas rápido"]
+  ];
+  const steps = [
+    ["Criar a base inicial de avaliações", true],
+    ["Treinar o primeiro modelo (TF-IDF + Regressão Logística)", true],
+    ["Avaliar com acurácia, precisão e recall", true],
+    ["Aumentar a base com mais avaliações reais", false],
+    ["Melhorar o pré-processamento do texto", false],
+    ["Comparar outros modelos (Naive Bayes, SVM)", false],
+    ["Criar uma interface para testar frases", false]
+  ];
+
+  const ins = document.getElementById("ins");
+  ins.innerHTML = frases.map((f, i) => `<div class="in" id="in${i}">“${f.t}”</div>`).join("");
+  document.getElementById("hard").innerHTML = hard.map(h =>
+    `<div class="sk"><b>${h[0]}</b><em>básico</em><i>${h[1]}</i><div class="lvl" role="img" aria-label="nível básico"><div style="width:${h[2]}%"></div></div></div>`).join("");
+  document.getElementById("soft").innerHTML = soft.map(s =>
+    `<div class="sk"><b>${s[0]}</b><em></em><i>${s[1]}</i></div>`).join("");
+  document.getElementById("steps").innerHTML = steps.map(s =>
+    `<li class="${s[1] ? "done" : ""}"><span class="ck" aria-hidden="true">${s[1] ? "✓" : ""}</span><span>${s[0]}${s[1] ? "" : " <small style='color:var(--soft)'>· a fazer</small>"}</span></li>`).join("");
+
+  const pos = document.getElementById("o-pos"), neg = document.getElementById("o-neg");
+  let atual = 0;
+  const mostrar = i => {
+    frases.forEach((f, j) => document.getElementById("in" + j).classList.toggle("on", j === i));
+    pos.classList.toggle("on", frases[i].s === "pos");
+    neg.classList.toggle("on", frases[i].s === "neg");
+  };
+  mostrar(0);
+  const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calmo) setInterval(() => { atual = (atual + 1) % frases.length; mostrar(atual); }, 2200);
+  frases.forEach((f, j) => document.getElementById("in" + j).addEventListener("click", () => { atual = j; mostrar(j); }));
+}
+</script>
+</body>
+</html>
